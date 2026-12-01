@@ -14,7 +14,6 @@ Ontic 融合两个项目的优点，各自取最强的一块：
 | 来源 | 借来的优点 |
 | --- | --- |
 | [semantica](https://github.com/semantica-agi/semantica) | W3C 标准本体（OWL/SHACL/SKOS）、确定性推理（Datalog/Rete/SPARQL）、PROV-O 全程溯源、双时态事实、冲突检测 + 实体消解、多后端图存储、标准互操作 |
-| customer_rag（本项目前身 ontology_rag） | 多租户 SaaS 级后端、草稿-确认本体生命周期、两条写入路径（LLM 抽取+人工审核 / 确定性 ETL）共用一套 schema、混合检索问答、LangGraph 术语安全网、智能发现（证据分档）、可见性/治理层 |
 
 核心结论：**知识图谱是「语义治理层」，不是「检索加速器」**。向量检索负责「找到相关的东西」，
 本体 + 推理 + 溯源负责「说清它是什么、为什么、能不能信、谁在什么时候说过」。
