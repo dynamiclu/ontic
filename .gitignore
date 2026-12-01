@@ -1,0 +1,51 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+build/
+dist/
+.venv/
+venv/
+env/
+*.so
+
+# ===== Python tooling caches =====
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+
+# ===== Environment / secrets =====
+.env
+.env.*
+!.env.example
+
+# ===== Local data / databases =====
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+
+# ===== Node / SvelteKit =====
+node_modules/
+.svelte-kit/
+.vite/
+.npm/
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+*.log
+logs/
+*.pid
+.idea/
+.vscode/
+*.swp

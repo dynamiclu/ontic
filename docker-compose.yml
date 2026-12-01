@@ -1,0 +1,39 @@
+# 生产/完整模式的依赖服务。本地零配置开发不需要任何容器（SQLite + 内存图后端）。
+# 用法：docker compose up -d
+#
+# 安全：端口全部只绑定 127.0.0.1，仅本机（pm2 里的后端）可访问，不暴露到公网。
+# 生产上线前务必改掉这里的默认密码（neo4j / postgres / redis），并与 backend/.env 对齐。
+
+services:
+  neo4j:
+    image: neo4j:5
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/password
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - neo4j_data:/data
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ontic
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  neo4j_data:
+  pg_data:

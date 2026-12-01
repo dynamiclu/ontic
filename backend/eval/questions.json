@@ -1,0 +1,32 @@
+[
+  {
+    "question": "三体",
+    "expected_entities": ["book_000"],
+    "expected_predicates": ["WRITTEN_BY", "BELONGS_TO", "promo_price"]
+  },
+  {
+    "question": "刘慈欣写了哪些书？",
+    "expected_entities": ["author_00"],
+    "expected_predicates": ["WRITTEN_BY"]
+  },
+  {
+    "question": "张伟浏览了哪些书？",
+    "expected_entities": ["user_000"],
+    "expected_predicates": ["BROWSED"]
+  },
+  {
+    "question": "618 大促期间，三体这本书的促销价是多少？",
+    "expected_entities": ["book_000"],
+    "expected_predicates": ["promo_price"]
+  },
+  {
+    "question": "活着是谁写的？",
+    "expected_entities": ["book_003"],
+    "expected_predicates": ["WRITTEN_BY"]
+  },
+  {
+    "question": "完全不存在的实体XYZ",
+    "expected_entities": [],
+    "expected_predicates": []
+  }
+]
